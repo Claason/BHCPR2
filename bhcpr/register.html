@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register for a Class | Brave Heart CPR &amp; First Aid</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="reg-body">
+<!-- DEMO ONLY: this page mocks the Acuity booking flow. With Acuity live, the Register buttons open Acuity's own booking instead. -->
+<main class="reg">
+  <div class="reg-top">
+    <a href="index.html"><img src="images/logo.png" alt="Brave Heart CPR &amp; First Aid"></a>
+    <a href="index.html#classes" style="font-weight:600;font-size:15px">← Back to classes</a>
+  </div>
+
+  <ol class="steps" aria-label="Booking steps">
+    <li data-step="1">1 · Class</li>
+    <li data-step="2">2 · Your info</li>
+    <li data-step="3">3 · Confirmed</li>
+  </ol>
+
+  <section class="panel" data-panel="1">
+    <h1>Adult/Child CPR, AED &amp; First Aid</h1>
+    <p style="color:var(--muted)">Hands-on CPR for adults and children, AED use and First Aid in one session. ECSI certificate issued the same day.</p>
+    <div class="facts">
+      <div><small>Date</small><b>Sat, Dec 5, 2026</b></div>
+      <div><small>Time</small><b>9:00 AM – 1:00 PM</b></div>
+      <div><small>Location</small><b>Greensboro, NC (shared after booking)</b></div>
+      <div><small>Seats</small><b style="color:var(--red)">4 left</b></div>
+    </div>
+    <p style="font-weight:600">Other dates for this class</p>
+    <div class="btn-row" style="gap:8px">
+      <button type="button" class="slot active">Dec 5 · 9 AM</button>
+      <button type="button" class="slot">Jan 9 · 9 AM</button>
+      <button type="button" class="slot">Jan 23 · 9 AM</button>
+    </div>
+    <div class="panel-foot">
+      <p class="price" style="font-size:28px">$45 <span style="font-family:Inter,sans-serif;font-weight:500;font-size:15px;color:var(--subtle)">per person</span></p>
+      <button type="button" class="btn btn-red btn-lg" data-go="2">Continue</button>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="2" hidden>
+    <h1>Your information</h1>
+    <p style="color:var(--muted)">Sat, Dec 5 · Adult/Child CPR, AED &amp; First Aid</p>
+    <div class="form-row" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <label>First name<input type="text" autocomplete="given-name"></label>
+      <label>Last name<input type="text" autocomplete="family-name"></label>
+      <label>Email<input type="email" autocomplete="email"></label>
+      <label>Phone<input type="tel" autocomplete="tel"></label>
+    </div>
+    <fieldset>
+      <legend>Course book (add-on)</legend>
+      <label class="radio"><input type="radio" name="book" value="0" checked> No book</label>
+      <label class="radio"><input type="radio" name="book" value="10"> E-book · +$10</label>
+      <label class="radio"><input type="radio" name="book" value="15"> Printed textbook · +$15</label>
+    </fieldset>
+    <label>Preferred-pricing code (educators, daycare, volunteers, military)
+      <span style="display:flex;gap:8px"><input type="text" style="flex:1;min-width:0"><button type="button" class="btn btn-outline">Apply</button></span>
+    </label>
+    <div class="pay-placeholder">Card payment — handled by Acuity through Stripe, Square or PayPal</div>
+    <div class="panel-foot">
+      <button type="button" class="btn btn-outline" data-go="1">Back</button>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <p style="font-weight:600">Total: $<span id="total">45.00</span></p>
+        <button type="button" class="btn btn-red btn-lg" data-go="3">Complete booking</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="3" hidden>
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+    <h1>You're registered!</h1>
+    <p style="color:var(--muted)">Adult/Child CPR, AED &amp; First Aid · Sat, Dec 5, 9:00 AM – 1:00 PM. A confirmation email with the class location is on its way, and you'll get a reminder the day before.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-outline">Add to calendar</button>
+      <a href="index.html" class="btn" style="background:var(--navy);color:#fff">Back to Brave Heart</a>
+    </div>
+    <button type="button" class="link-btn" data-go="1">Restart demo</button>
+  </section>
+
+  <p class="note" style="text-align:center">Questions? Call (336) 549-2501 · Scheduling by Acuity</p>
+</main>
+
+<script>
+  function show(step) {
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== String(step); });
+    document.querySelectorAll('.steps li').forEach(function (li) {
+      var n = Number(li.dataset.step);
+      li.className = n === step ? 'current' : (n < step ? 'done' : '');
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { show(Number(b.dataset.go)); });
+  });
+  document.querySelectorAll('.slot').forEach(function (s) {
+    s.addEventListener('click', function () {
+      document.querySelectorAll('.slot').forEach(function (x) { x.classList.remove('active'); });
+      s.classList.add('active');
+    });
+  });
+  document.querySelectorAll('input[name="book"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      document.getElementById('total').textContent = (45 + Number(r.value)).toFixed(2);
+    });
+  });
+  show(1);
+</script>
+</body>
+</html>
